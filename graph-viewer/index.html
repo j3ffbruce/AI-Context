@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#11141a">
+  <title>AI Context — Obsidian Graph Explorer</title>
+  <meta name="description" content="Interface interativa estilo Obsidian para explorar o cofre AI Context, orquestração multiagente (Orchestrator) e padrões de engenharia (Code) com grafo dinâmico.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+
+    <div class="workspace-row">
+      <!-- Left Obsidian Ribbon (Desktop) -->
+      <nav class="ribbon" aria-label="Barra lateral de ações">
+        <div class="ribbon-group">
+          <button type="button" id="ribbon-logo" class="ribbon-logo" title="AI Context — Resetar visão global" aria-label="Resetar visão global">
+            <img src="./assets/favicon.svg" alt="AI Context" width="28" height="28">
+          </button>
+          <button type="button" id="btn-ribbon-switcher" class="ribbon-btn" title="Alternador rápido (Ctrl+K)" aria-label="Alternador rápido">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button type="button" id="btn-ribbon-graph" class="ribbon-btn active" title="Visualização em Grafo" aria-label="Visualização em Grafo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="17" r="2"/><path d="M9.8 10.6 6.7 7.4M14.2 10.6l3.1-2.5M9.8 13.4l-2.6 3M14.2 13.4l2.4 2.2"/></svg>
+          </button>
+          <button type="button" id="btn-ribbon-split" class="ribbon-btn" title="Visão dividida (Grafo + Nota)" aria-label="Visão dividida">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          </button>
+          <button type="button" id="btn-ribbon-search" class="ribbon-btn" title="Buscar no cofre (/)" aria-label="Buscar no cofre">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="17.5" cy="15.5" r="3"/><path d="m20 18 1.5 1.5"/></svg>
+          </button>
+          <button type="button" id="btn-ribbon-tags" class="ribbon-btn" title="Tags e Domínios" aria-label="Tags e Domínios">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.3"/></svg>
+          </button>
+        </div>
+
+        <div class="ribbon-group">
+          <button type="button" id="btn-ribbon-theme" class="ribbon-btn" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <a class="ribbon-btn" href="https://github.com/j3ffbruce/AI-Context" target="_blank" rel="noopener noreferrer" title="Abrir repositório no GitHub" aria-label="Abrir repositório no GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Left Collapsible Sidebar (Slide-over drawer on mobile) -->
+      <aside id="sidebar" class="sidebar" aria-label="Navegação do cofre">
+        <div class="sidebar-tabs">
+          <div class="sidebar-tab-list">
+            <button type="button" class="sidebar-tab active" data-tab="explorer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+              Arquivos
+            </button>
+            <button type="button" class="sidebar-tab" data-tab="search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              Busca
+            </button>
+            <button type="button" class="sidebar-tab" data-tab="tags">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/></svg>
+              Tags
+            </button>
+          </div>
+          <div class="drawer-header-actions">
+            <button type="button" id="btn-collapse-folders" class="icon-btn" title="Recolher/Expandir pastas" aria-label="Recolher ou expandir pastas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+            </button>
+            <button type="button" id="btn-close-sidebar-mobile" class="icon-btn mobile-only-flex" title="Fechar painel" aria-label="Fechar painel">✕</button>
+          </div>
+        </div>
+
+        <div class="sidebar-header">
+          <div class="vault-title">
+            <span>AI Context Vault</span>
+            <span id="vault-count-badge" class="vault-badge">0</span>
+          </div>
+        </div>
+
+        <!-- Pane 1: Explorer -->
+        <div id="pane-explorer" class="sidebar-pane active">
+          <div id="file-tree"></div>
+        </div>
+
+        <!-- Pane 2: Search -->
+        <div id="pane-search" class="sidebar-pane">
+          <div class="sidebar-search-box">
+            <svg class="sidebar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="sidebar-search-input" class="sidebar-search-input" type="search" placeholder="Ex: Planner, Git, path:orchestrator" autocomplete="off">
+          </div>
+          <div id="sidebar-search-meta" class="search-results-meta"></div>
+          <div id="sidebar-search-results"></div>
+        </div>
+
+        <!-- Pane 3: Tags & Groups -->
+        <div id="pane-tags" class="sidebar-pane"></div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-area">
+        <header class="workspace-topbar">
+          <div class="topbar-left">
+            <button type="button" id="btn-mobile-brand" class="mobile-brand-btn mobile-only-flex" title="Resetar visão global" aria-label="Resetar visão global">
+              <img src="./assets/favicon.svg" alt="AI Context" width="24" height="24">
+            </button>
+            <button type="button" id="btn-toggle-sidebar" class="icon-btn desktop-only-flex" title="Alternar painel esquerdo" aria-label="Alternar painel esquerdo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+            </button>
+            <div id="breadcrumb-bar" class="breadcrumb-bar">
+              <span class="breadcrumb-current">AI Context</span>
+            </div>
+          </div>
+
+          <div class="view-mode-switch" role="tablist" aria-label="Modo de visualização">
+            <button type="button" class="mode-btn active" data-mode="graph" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="19" r="2"/><path d="M9.8 10.6 6.8 8.2M14.2 10.6l3-2.4M12 14.5V17"/></svg>
+              <span class="mode-label">Grafo</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="split" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              <span class="mode-label">Dividido</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="note" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              <span class="mode-label">Nota</span>
+            </button>
+          </div>
+
+          <div class="topbar-right">
+            <button type="button" id="btn-topbar-switcher" class="icon-btn mobile-only-flex" title="Ir para nota" aria-label="Alternador rápido">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            <button type="button" id="btn-topbar-theme" class="icon-btn mobile-only-flex" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+            <button type="button" id="btn-toggle-inspector" class="icon-btn desktop-only-flex" title="Alternar inspetor direito (Grafo Local e Backlinks)" aria-label="Alternar inspetor direito">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="panes-container" class="panes-container" data-mode="graph">
+          <!-- Interactive Force-Directed Graph Pane -->
+          <section class="graph-pane" aria-label="Grafo interativo de notas">
+            <canvas id="graph-canvas"></canvas>
+
+            <!-- Floating Topic Search HUD -->
+            <div class="graph-search-hud">
+              <div class="graph-search-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="graph-search-input" type="text" placeholder="Pesquisar (Orchestrator, Planner, Git)..." autocomplete="off" aria-label="Pesquisar tema no grafo">
+                <button type="button" id="graph-search-clear" class="search-clear-btn" title="Limpar busca" aria-label="Limpar busca">✕</button>
+              </div>
+              <div id="graph-search-status" class="graph-search-status">
+                <span id="graph-search-status-text"></span>
+                <button type="button" id="btn-search-corr-toggle" class="hud-mini-btn active" title="Acender também os nós diretamente correlacionados">Correlacionados</button>
+                <button type="button" id="btn-search-zoom" class="hud-mini-btn" title="Enquadrar resultados no grafo">Enquadrar</button>
+              </div>
+            </div>
+
+            <!-- Top-Right Graph Controls + Obsidian Settings Drawer -->
+            <div class="graph-controls-top">
+              <div class="graph-action-row">
+                <button type="button" id="btn-graph-timelapse" class="graph-fab" title="Animação Timelapse do Grafo" aria-label="Reproduzir animação timelapse do grafo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <button type="button" id="btn-graph-settings" class="graph-fab" title="Configurações do Grafo (Obsidian)" aria-label="Abrir configurações do grafo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                </button>
+              </div>
+
+              <div id="graph-settings-panel" class="graph-settings-panel" aria-label="Configurações do grafo">
+                <div class="settings-group">
+                  <div class="settings-group-title">Filtros &amp; Foco</div>
+                  <label class="setting-toggle-row">
+                    <span>Acender correlacionados na busca</span>
+                    <input type="checkbox" id="set-search-corr" checked>
+                  </label>
+                  <label class="setting-toggle-row">
+                    <span>Ocultar não correlacionados no foco</span>
+                    <input type="checkbox" id="set-isolate-focus">
+                  </label>
+                  <label class="setting-toggle-row">
+                    <span>Mostrar nós de #tags</span>
+                    <input type="checkbox" id="set-tags">
+                  </label>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Exibição</div>
+                  <label class="setting-toggle-row">
+                    <span>Setas direcionais</span>
+                    <input type="checkbox" id="set-arrows" checked>
+                  </label>
+                  <label class="setting-toggle-row">
+                    <span>Fluxo animado nos vínculos</span>
+                    <input type="checkbox" id="set-flow" checked>
+                  </label>
+                  <label class="setting-toggle-row">
+                    <span>Simulação física ativa</span>
+                    <input type="checkbox" id="set-physics" checked>
+                  </label>
+                  <div class="setting-slider-row">
+                    <div class="setting-slider-label"><span>Tamanho dos nós</span><span id="val-nodesize">1.10x</span></div>
+                    <input type="range" id="set-nodesize" min="0.7" max="1.9" step="0.05" value="1.1">
+                  </div>
+                  <div class="setting-slider-row">
+                    <div class="setting-slider-label"><span>Espessura das linhas</span><span id="val-linethick">1.25x</span></div>
+                    <input type="range" id="set-linethick" min="0.6" max="2.5" step="0.05" value="1.25">
+                  </div>
+                  <div class="setting-slider-row">
+                    <div class="setting-slider-label"><span>Limiar de rótulos</span><span id="val-textfade">0.55</span></div>
+                    <input type="range" id="set-textfade" min="0.2" max="1.4" step="0.05" value="0.55">
+                  </div>
+                </div>
+
+                <div class="settings-group">
+                  <div class="settings-group-title">Forças da Física</div>
+                  <div class="setting-slider-row">
+                    <div class="setting-slider-label"><span>Força central</span><span id="val-center">0.36</span></div>
+                    <input type="range" id="set-center" min="0.05" max="1.2" step="0.02" value="0.36">
+                  </div>
+                  <div class="setting-slider-row">
+                    <div class="setting-slider-label"><span>Força de repulsão</span><span id="val-repel">15.0</span></div>
+                    <input type="range" id="set-repel" min="4" max="24" step="0.5" value="15">
+                  </div>
+                  <div class="setting-slider-row">
+                    <div class="setting-slider-label"><span>Força dos vínculos</span><span id="val-link">0.78</span></div>
+                    <input type="range" id="set-link" min="0.2" max="1.8" step="0.05" value="0.78">
+                  </div>
+                  <div class="setting-slider-row">
+                    <div class="setting-slider-label"><span>Distância dos vínculos</span><span id="val-dist">162px</span></div>
+                    <input type="range" id="set-dist" min="80" max="260" step="4" value="162">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Focus Mode Floating Banner / Mobile Bottom Card -->
+            <div id="focus-banner" class="focus-banner" role="status" aria-live="polite">
+              <div class="focus-topic-info">
+                <span id="focus-dot" class="group-dot"></span>
+                <div class="focus-topic-text">
+                  <div id="focus-title" class="focus-topic-title">Tópico</div>
+                  <div id="focus-stats" class="focus-topic-stats">0 correlações</div>
+                </div>
+              </div>
+              <div class="focus-actions">
+                <button type="button" id="focus-open-btn" class="btn-primary-sm">Abrir Nota</button>
+                <button type="button" id="focus-depth-btn" class="hud-mini-btn">Profundidade: 1</button>
+                <button type="button" id="focus-isolate-btn" class="hud-mini-btn" title="Ocultar completamente os nós sem relação">Somente correlacionados</button>
+                <button type="button" id="focus-clear-btn" class="hud-mini-btn" title="Voltar ao grafo completo (Esc)">Limpar</button>
+              </div>
+            </div>
+
+            <!-- Interactive Group Legend (Swipeable single-row strip on mobile) -->
+            <div id="graph-legend" class="graph-legend" aria-label="Legenda de grupos"></div>
+
+            <!-- Zoom Controls -->
+            <div class="graph-zoom-controls">
+              <button type="button" id="btn-zoom-in" class="zoom-btn zoom-step-btn" title="Aproximar" aria-label="Aproximar">+</button>
+              <button type="button" id="btn-zoom-out" class="zoom-btn zoom-step-btn" title="Afastar" aria-label="Afastar">−</button>
+              <button type="button" id="btn-zoom-fit" class="zoom-btn" title="Enquadrar grafo" aria-label="Enquadrar grafo">⤢</button>
+            </div>
+
+            <!-- Hover Tooltip (Desktop) -->
+            <div id="graph-tooltip" class="graph-tooltip"></div>
+          </section>
+
+          <!-- Markdown Note Reader Pane -->
+          <section id="note-pane" class="note-pane" aria-label="Leitor de notas">
+            <div class="note-header-bar">
+              <div id="note-meta-path" class="note-meta-path">AGENTS.md</div>
+              <button type="button" id="btn-focus-in-graph" class="hud-mini-btn">Focar no Grafo</button>
+            </div>
+            <div id="note-scroll" class="note-scroll">
+              <article class="note-content-inner">
+                <div id="note-properties" class="note-properties"></div>
+                <div id="note-markdown-body" class="markdown-body"></div>
+                <section id="note-mobile-connections" class="mobile-note-connections" aria-label="Conexões da nota"></section>
+              </article>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Right Collapsible Inspector (Slide-over drawer on tablet/mobile) -->
+      <aside id="inspector" class="inspector" aria-label="Inspetor de conexões">
+        <div class="inspector-header">
+          <span>Conexões &amp; Estrutura</span>
+          <div class="drawer-header-actions">
+            <a id="inspector-github-link" class="status-link" href="#" target="_blank" rel="noopener noreferrer" title="Ver arquivo fonte no GitHub">GitHub ↗</a>
+            <button type="button" id="btn-close-inspector-mobile" class="icon-btn mobile-only-flex" title="Fechar conexões" aria-label="Fechar conexões">✕</button>
+          </div>
+        </div>
+        <div class="inspector-body">
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>Grafo Local</span>
+              <span>Toque p/ navegar</span>
+            </div>
+            <canvas id="local-graph-canvas"></canvas>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>Links de Saída</span>
+              <span id="inspector-outgoing-count">0</span>
+            </div>
+            <div id="inspector-outgoing" class="link-list"></div>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>Backlinks</span>
+              <span id="inspector-backlinks-count">0</span>
+            </div>
+            <div id="inspector-backlinks" class="link-list"></div>
+          </div>
+
+          <div class="inspector-card">
+            <div class="inspector-card-title">
+              <span>Sumário (Outline)</span>
+            </div>
+            <div id="inspector-outline" class="link-list"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Obsidian Status Bar (Desktop) -->
+    <footer class="status-bar">
+      <div class="status-group">
+        <span class="status-item"><span class="status-dot"></span><span id="status-stats">Carregando cofre...</span></span>
+        <span class="status-item" id="status-focus">Visão global</span>
+      </div>
+      <div class="status-group">
+        <span class="status-item" id="status-words">0 palavras</span>
+        <span class="status-item">Ctrl+K: Alternar · /: Buscar · Esc: Limpar</span>
+      </div>
+    </footer>
+
+    <!-- Simplified Mobile Bottom Navigation Bar (<= 860px) -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navegação móvel">
+      <button type="button" class="mobile-nav-btn active" data-mobile-nav="graph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="7" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="19" r="2"/><path d="M9.8 10.6 6.8 8.2M14.2 10.6l3-2.4M12 14.5V17"/></svg>
+        <span>Grafo</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-mobile-nav="explorer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        <span>Explorar</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-mobile-nav="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <span>Nota</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-mobile-nav="inspector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Conexões</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Quick Switcher Modal (Ctrl+K) -->
+  <div id="switcher-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Alternador rápido de notas">
+    <div class="switcher-modal">
+      <div class="switcher-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="switcher-input" type="text" placeholder="Ir para nota, domínio ou agente..." autocomplete="off">
+        <span class="switcher-kbd">ESC</span>
+      </div>
+      <div id="switcher-list" class="switcher-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

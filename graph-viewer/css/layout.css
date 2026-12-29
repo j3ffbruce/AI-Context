@@ -1,0 +1,656 @@
+/* ==========================================================================
+   AI Context — Obsidian Workspace Shell & Layout
+   ========================================================================== */
+
+.app-shell {
+  display: grid;
+  grid-template-rows: 1fr var(--statusbar-height);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-app);
+}
+
+.workspace-row {
+  display: flex;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Left Ribbon (Authentic Obsidian Icon Bar) */
+.ribbon {
+  width: var(--ribbon-width);
+  flex-shrink: 0;
+  background: var(--bg-ribbon);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0 12px;
+  z-index: 30;
+  user-select: none;
+}
+
+.ribbon-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ribbon-logo {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.ribbon-logo:hover {
+  transform: scale(1.06);
+}
+
+.ribbon-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.ribbon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.ribbon-btn.active {
+  background: var(--bg-active);
+  color: var(--accent);
+}
+
+.ribbon-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.85;
+}
+
+/* Left Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  transition: width var(--t-med) var(--ease-out), opacity var(--t-med) var(--ease-out);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.sidebar.collapsed {
+  width: 0;
+  border-right: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-tabs {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.sidebar-tab-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.sidebar-tab {
+  height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.sidebar-tab:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.sidebar-tab.active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.sidebar-tab svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 6px;
+  flex-shrink: 0;
+}
+
+.vault-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.vault-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.sidebar-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 16px;
+  display: none;
+}
+
+.sidebar-pane.active {
+  display: block;
+}
+
+/* Main Workspace Area */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-app);
+  position: relative;
+}
+
+/* Top Workspace Header / Tabs */
+.workspace-topbar {
+  height: var(--topbar-height);
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 10px;
+  flex-shrink: 0;
+  z-index: 15;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb-sep {
+  color: var(--text-faint);
+}
+
+.breadcrumb-current {
+  color: var(--text-primary);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.view-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.mode-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-btn.active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.mode-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.icon-btn.active {
+  background: var(--bg-active);
+  color: var(--accent);
+  border-color: var(--accent-ring);
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Split Pane Container (Graph + Note) */
+.panes-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.graph-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  background: var(--bg-canvas-radial);
+  overflow: hidden;
+}
+
+.note-pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: none;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.panes-container[data-mode="graph"] .graph-pane {
+  display: block;
+}
+.panes-container[data-mode="graph"] .note-pane {
+  display: none;
+}
+
+.panes-container[data-mode="split"] .graph-pane {
+  display: block;
+  flex: 1.15;
+}
+.panes-container[data-mode="split"] .note-pane {
+  display: flex;
+  flex: 0.95;
+  max-width: 680px;
+}
+
+.panes-container[data-mode="note"] .graph-pane {
+  display: none;
+}
+.panes-container[data-mode="note"] .note-pane {
+  display: flex;
+  border-left: none;
+}
+
+/* Right Inspector Panel */
+.inspector {
+  width: var(--inspector-width);
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  border-left: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  transition: width var(--t-med) var(--ease-out), opacity var(--t-med) var(--ease-out);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.inspector.collapsed {
+  width: 0;
+  border-left: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inspector-header {
+  height: var(--topbar-height);
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.inspector-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Bottom Status Bar */
+.status-bar {
+  height: var(--statusbar-height);
+  background: var(--bg-ribbon);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  user-select: none;
+  z-index: 30;
+}
+
+.status-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.status-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-prompts);
+}
+
+.status-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--t-fast);
+}
+
+.status-link:hover {
+  color: var(--accent);
+}
+
+/* Mobile Helpers (hidden on desktop) */
+.mobile-only-flex {
+  display: none !important;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+.drawer-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mobile-brand-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 11, 16, 0.58);
+  backdrop-filter: blur(3px);
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-med) var(--ease-out);
+}
+
+.drawer-backdrop.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Tablet Breakpoint (<= 1120px) — Inspector slides over cleanly */
+@media (max-width: 1120px) {
+  .inspector {
+    position: fixed;
+    right: 0;
+    top: 0;
+    bottom: var(--statusbar-height);
+    width: min(86vw, 330px);
+    z-index: 40;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(0);
+    transition: transform var(--t-med) var(--ease-out), opacity var(--t-med);
+  }
+
+  .inspector.collapsed {
+    width: min(86vw, 330px);
+    transform: translateX(104%);
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* Mobile Breakpoint (<= 860px) — Simplified Native Mobile Experience */
+@media (max-width: 860px) {
+  :root {
+    --topbar-height: 48px;
+  }
+
+  .app-shell {
+    height: 100dvh;
+    grid-template-rows: 1fr auto;
+  }
+
+  .ribbon,
+  .status-bar,
+  .view-mode-switch,
+  .desktop-only-flex {
+    display: none !important;
+  }
+
+  .mobile-only-flex {
+    display: inline-flex !important;
+  }
+
+  .workspace-topbar {
+    padding: 0 10px;
+    background: var(--bg-ribbon);
+  }
+
+  .breadcrumb-bar {
+    font-size: 13px;
+  }
+
+  /* Sidebar becomes a clean full-height left drawer above mobile nav */
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: min(88vw, 340px);
+    z-index: 42;
+    box-shadow: var(--shadow-lg);
+    transform: translateX(0);
+    transition: transform var(--t-med) var(--ease-out), opacity var(--t-med);
+  }
+
+  .sidebar.collapsed {
+    width: min(88vw, 340px);
+    transform: translateX(-104%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .inspector {
+    bottom: 0;
+    width: min(90vw, 360px);
+    z-index: 42;
+  }
+
+  .inspector.collapsed {
+    width: min(90vw, 360px);
+  }
+
+  /* On mobile, split mode falls back to focused note so panes never get squished */
+  .panes-container[data-mode="split"] .graph-pane {
+    display: none;
+  }
+  .panes-container[data-mode="split"] .note-pane {
+    display: flex;
+    max-width: none;
+    border-left: none;
+  }
+
+  /* Sleek Mobile Bottom Navigation Bar */
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--bg-ribbon);
+    border-top: 1px solid var(--border-default);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    z-index: 30;
+    user-select: none;
+  }
+
+  .mobile-nav-btn {
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color var(--t-fast), background var(--t-fast);
+  }
+
+  .mobile-nav-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .mobile-nav-btn.active {
+    color: var(--accent);
+    background: var(--bg-active);
+    font-weight: 600;
+  }
+}

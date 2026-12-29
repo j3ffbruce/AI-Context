@@ -1,0 +1,616 @@
+{
+  "meta": {
+    "vaultName": "AI Context",
+    "repo": "j3ffbruce/AI-Context",
+    "rootNode": "agents",
+    "configFile": "graph-viewer/graph-config.json",
+    "generatedAt": "2026-12-30T14:32:40.498271+00:00",
+    "noteCount": 9,
+    "edgeCount": 8,
+    "tagCount": 0,
+    "unmappedCount": 0,
+    "bidirectionalCount": 0,
+    "crossLinkCount": 0
+  },
+  "graphConfig": {
+    "centerStrength": 0.36,
+    "repelStrength": 15.0,
+    "linkStrength": 0.78,
+    "linkDistance": 162,
+    "nodeSize": 1.1,
+    "lineThickness": 1.25,
+    "textFadeThreshold": 0.55,
+    "showArrows": true
+  },
+  "groups": [
+    {
+      "id": "agents",
+      "label": "Router (Agents)",
+      "color": "#f59e0b",
+      "count": 1
+    },
+    {
+      "id": "orchestrator",
+      "label": "Orchestrator & Roles",
+      "color": "#e2e8f0",
+      "count": 5
+    },
+    {
+      "id": "code",
+      "label": "Code Standards",
+      "color": "#f87171",
+      "count": 3
+    }
+  ],
+  "tags": [],
+  "tree": [
+    {
+      "type": "folder",
+      "name": "orchestrator",
+      "path": "orchestrator",
+      "children": [
+        {
+          "type": "folder",
+          "name": "roles",
+          "path": "orchestrator/roles",
+          "children": [
+            {
+              "type": "file",
+              "id": "developer",
+              "name": "Developer",
+              "path": "orchestrator/roles/Developer.md",
+              "group": "orchestrator"
+            },
+            {
+              "type": "file",
+              "id": "planner",
+              "name": "Planner",
+              "path": "orchestrator/roles/Planner.md",
+              "group": "orchestrator"
+            },
+            {
+              "type": "file",
+              "id": "reviewer",
+              "name": "Reviewer",
+              "path": "orchestrator/roles/Reviewer.md",
+              "group": "orchestrator"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "skills",
+          "path": "orchestrator/skills",
+          "children": [
+            {
+              "type": "file",
+              "id": "skill-invoke-subagents",
+              "name": "skill-invoke-subagents",
+              "path": "orchestrator/skills/skill-invoke-subagents.md",
+              "group": "orchestrator"
+            }
+          ]
+        },
+        {
+          "type": "file",
+          "id": "orchestrator",
+          "name": "Orchestrator",
+          "path": "orchestrator/Orchestrator.md",
+          "group": "orchestrator"
+        }
+      ]
+    },
+    {
+      "type": "folder",
+      "name": "code",
+      "path": "code",
+      "children": [
+        {
+          "type": "folder",
+          "name": "data",
+          "path": "code/data",
+          "children": [
+            {
+              "type": "file",
+              "id": "rule-commit-message-standard",
+              "name": "rule-commit-message-standard",
+              "path": "code/data/rule-commit-message-standard.md",
+              "group": "code"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "index",
+          "path": "code/index",
+          "children": [
+            {
+              "type": "file",
+              "id": "git",
+              "name": "Git",
+              "path": "code/index/Git.md",
+              "group": "code"
+            }
+          ]
+        },
+        {
+          "type": "folder",
+          "name": "main",
+          "path": "code/main",
+          "children": [
+            {
+              "type": "file",
+              "id": "code",
+              "name": "Code",
+              "path": "code/main/Code.md",
+              "group": "code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "id": "agents",
+      "name": "AGENTS",
+      "path": "AGENTS.md",
+      "group": "agents"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "agents",
+      "title": "AGENTS",
+      "fileStem": "AGENTS",
+      "subtitle": "",
+      "path": "AGENTS.md",
+      "folder": "",
+      "group": "agents",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Agent — Vault Router",
+          "slug": "agent-vault-router"
+        },
+        {
+          "level": 2,
+          "text": "Entry Points",
+          "slug": "entry-points"
+        },
+        {
+          "level": 2,
+          "text": "Vault Architecture & Prefix Taxonomy",
+          "slug": "vault-architecture-prefix-taxonomy"
+        },
+        {
+          "level": 2,
+          "text": "Agent Search Protocol (Progressive Disclosure)",
+          "slug": "agent-search-protocol-progressive-disclosure"
+        },
+        {
+          "level": 2,
+          "text": "Rules",
+          "slug": "rules"
+        },
+        {
+          "level": 3,
+          "text": "`code/` Authoring & Maintenance",
+          "slug": "code-authoring-maintenance"
+        },
+        {
+          "level": 3,
+          "text": "Graph Mapping & Directionality",
+          "slug": "graph-mapping-directionality"
+        },
+        {
+          "level": 3,
+          "text": "Global Skill Sync (On Context Load)",
+          "slug": "global-skill-sync-on-context-load"
+        },
+        {
+          "level": 2,
+          "text": "Multi-Agent Orchestration",
+          "slug": "multi-agent-orchestration"
+        },
+        {
+          "level": 2,
+          "text": "Output Rules",
+          "slug": "output-rules"
+        }
+      ],
+      "excerpt": "- code/main/Code.md (Code) — Technology index router for engineering rules, setups, and skills - orchestrator/skills/skill-invoke-subagents.md (skill-invoke-...",
+      "wordCount": 747,
+      "outgoing": [
+        {
+          "id": "skill-invoke-subagents",
+          "alias": "skill-invoke-subagents"
+        },
+        {
+          "id": "code",
+          "alias": "Code"
+        }
+      ],
+      "backlinks": [],
+      "degree": 2,
+      "markdown": "# Agent — Vault Router\n\n## Entry Points\n\n- `code/main/Code.md` ([[Code]]) — Technology index router for engineering rules, setups, and skills\n- `orchestrator/skills/skill-invoke-subagents.md` ([[skill-invoke-subagents]]) — Manual skill to invoke the multi-agent orchestrator (load ONLY when explicitly invoked)\n\n## Vault Architecture & Prefix Taxonomy\n\n```text\ncode/main/Code.md -> code/index/<Tech>.md -> code/data/<prefix>-<kebab-case>.md\n```\n\n- `code/main/Code.md`: Navigation-only router mapping each `<Tech>` to its exact `code/index/<Tech>.md` path and trigger keywords.\n- `code/index/<Tech>.md`: Technology index grouped by workflow thread (e.g., `## Commit`), listing each atomic file with its exact path and activation trigger.\n- `code/data/`: Atomic notes strictly named in lowercase kebab-case (`<prefix>-<name>.md`):\n  - `rule-*` (e.g., `rule-commit-message-standard.md`): Operational rules loaded via Progressive Disclosure when the active task/thread matches its trigger in `code/index/<Tech>.md`.\n  - `setup-*` (e.g., `setup-<feature>.md`): Explicit feature-provisioning playbooks. **Excluded from passive searches**; open ONLY when the user explicitly asks to implement or set up that feature.\n  - `skill-*` (e.g., `skill-invoke-subagents.md` or future `code/data/skill-*.md`): Reusable agent skills. **Excluded from passive searches**; load ONLY when explicitly invoked.\n- `orchestrator/`: Multi-agent workflow root (excluded from knowledge scans).\n  - `orchestrator/skills/skill-invoke-subagents.md` ([[skill-invoke-subagents]]): Entry skill that loads `orchestrator/Orchestrator.md`.\n  - `orchestrator/Orchestrator.md`: Orchestration hub & workflow specification.\n  - `orchestrator/roles/`: Role definitions (`Planner.md`, `Developer.md`, `Reviewer.md`) — load each role lazily only when its pipeline stage begins.\n- `graph-viewer/`: GitHub Pages visualization app and relationship dictionary (`graph-viewer/graph-config.json`) — excluded from agent knowledge scans.\n\n## Agent Search Protocol (Progressive Disclosure)\n\nFollow this strict 3-hop path to minimize context reads and avoid unnecessary file access:\n\n1. **Scope & Exclusions:** NEVER scan directories blindly (`ls`/`find`) or read `orchestrator/`, `graph-viewer/`, `setup-*`, or `skill-*` files during passive knowledge/coding tasks.\n2. **Hop 1 — Tech Router:** Read `code/main/Code.md` and select ONLY the `<Tech>` whose trigger keywords match the active intent.\n3. **Hop 2 — Thread Index:** Read ONLY that `code/index/<Tech>.md` and match the active thread (e.g., generating a commit → `## Commit`).\n4. **Hop 3 — Targeted Read:** Open ONLY the exact `code/data/<prefix>-<name>.md` file whose trigger matches. NEVER open sibling files in `code/data/` that were not matched in the index.\n\n## Rules\n\n### `code/` Authoring & Maintenance\n\n- Pure read/Q&A queries follow `## Agent Search Protocol` directly.\n- **Format:** Pure English Markdown only. Zero YAML frontmatter, Obsidian properties, breadcrumbs, callouts (`> [!info]`, etc.), or emojis.\n- **Naming:** All files in `code/data/` MUST be lowercase kebab-case with a valid prefix (`rule-*`, `setup-*`, `skill-*`), e.g., `rule-commit-message-standard.md`. Check `code/index/<Tech>.md` first to avoid duplicates.\n- **Index & Router Sync:** Keep `code/main/Code.md` navigation-only (`- [[<Tech>]] (\\`code/index/<Tech>.md\\`) — <triggers>`). Keep `code/index/<Tech>.md` grouped by thread (`## <Thread>` and `* [[<prefix>-<name>]] (\\`code/data/<prefix>-<name>.md\\`) — <trigger & summary>`). On any create, rename, or delete in `code/data/`, update `code/index/<Tech>.md`, `code/main/Code.md` (if adding/removing a `<Tech>`), and `graph-viewer/graph-config.json`.\n\n### Graph Mapping & Directionality\n\n- Graph relationships for GitHub Pages are declared centrally in `graph-viewer/graph-config.json` as a **strict unidirectional tree** (no bidirectional `A <-> B` pairs and no cross-branch links).\n\n### Global Skill Sync (On Context Load)\n\n- Discover **every file prefixed with `skill-`** (`skill-*.md`) across the vault (e.g., `orchestrator/skills/skill-*.md` and any future `code/data/skill-*.md`).\n- During context load, register or update each `skill-*` globally in the active IDE using its exact filename stem as the skill name, as a **pointer only** to the canonical `.md` file in the vault (never duplicate skill content, so vault updates require zero manual sync):\n  - **Antigravity:** `~/.gemini/antigravity/skills/<skill-name>/SKILL.md`\n  - **Cursor:** `~/.cursor/skills/<skill-name>/SKILL.md`\n  - **Claude:** `~/.claude/skills/<skill-name>/SKILL.md`\n  - **Grok Builder:** active Grok Builder skills directory (`<skills-dir>/<skill-name>/SKILL.md`)\n\n## Multi-Agent Orchestration\n\n- **Entry Skill:** [[skill-invoke-subagents]] (`orchestrator/skills/skill-invoke-subagents.md`) — manually invokes `orchestrator/Orchestrator.md`, which coordinates `Planner`, `Developer`, and `Reviewer`.\n- **Restriction:** NEVER summon or run `orchestrator/` roles directly. Multi-agent workflows MUST ONLY be activated via `skill-invoke-subagents`.\n\n## Output Rules\n\n- Start immediately with the answer. Omit greetings, intros, and closing questions.\n- Use concise, telegraphic bullet points directly from retrieved notes.\n- Cite the source note (`[[Note Name]]`).\n- If not found in the vault, output strictly: Information Not Found\n- Data output language: pt-br"
+    },
+    {
+      "id": "skill-invoke-subagents",
+      "title": "skill-invoke-subagents",
+      "fileStem": "skill-invoke-subagents",
+      "subtitle": "",
+      "path": "orchestrator/skills/skill-invoke-subagents.md",
+      "folder": "orchestrator/skills",
+      "group": "orchestrator",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "skill-invoke-subagents",
+          "slug": "skill-invoke-subagents"
+        },
+        {
+          "level": 2,
+          "text": "Execution (NO SHORTCUTS)",
+          "slug": "execution-no-shortcuts"
+        }
+      ],
+      "excerpt": "Manual entry-point skill that summons the Orchestrator to coordinate the multi-agent team (Planner, Developer, Reviewer). 1. Load Orchestrator (orchestrator/...",
+      "wordCount": 96,
+      "outgoing": [
+        {
+          "id": "orchestrator",
+          "alias": "Orchestrator"
+        }
+      ],
+      "backlinks": [
+        {
+          "id": "agents",
+          "title": "AGENTS",
+          "group": "agents",
+          "context": "AGENTS → skill-invoke-subagents (graph-config.json)"
+        }
+      ],
+      "degree": 2,
+      "markdown": "# skill-invoke-subagents\n\nManual entry-point skill that summons the [[Orchestrator]] to coordinate the multi-agent team (`Planner`, `Developer`, `Reviewer`).\n\n## Execution (NO SHORTCUTS)\n\n1. Load [[Orchestrator]] (`orchestrator/Orchestrator.md`) and follow its **Setup (Mandatory)** step (ask the user for model selection per role: `Planner`, `Developer`, `Reviewer`, suggesting options) — NEVER skip this step, even if models were chosen earlier in the session.\n2. Run the full workflow without shortcuts: `User <-> Planner -> Developer <-> Reviewer [max 3x] -> Final Report` (including explicit user approval of `Planner`'s spec before `Developer` starts, and the 3-role audit in the `Final Report`)."
+    },
+    {
+      "id": "orchestrator",
+      "title": "Orchestrator",
+      "fileStem": "Orchestrator",
+      "subtitle": "",
+      "path": "orchestrator/Orchestrator.md",
+      "folder": "orchestrator",
+      "group": "orchestrator",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Orchestrator",
+          "slug": "orchestrator"
+        },
+        {
+          "level": 2,
+          "text": "Governance (NO SHORTCUTS)",
+          "slug": "governance-no-shortcuts"
+        },
+        {
+          "level": 2,
+          "text": "Setup (Mandatory)",
+          "slug": "setup-mandatory"
+        },
+        {
+          "level": 2,
+          "text": "Flow",
+          "slug": "flow"
+        }
+      ],
+      "excerpt": "Coordinates the multi-agent workflow: User <-> Planner -> Developer <-> Reviewer [max 3x] -> Final Report. - Activation Skill: skill-invoke-subagents (orches...",
+      "wordCount": 335,
+      "outgoing": [
+        {
+          "id": "planner",
+          "alias": "Planner"
+        },
+        {
+          "id": "developer",
+          "alias": "Developer"
+        },
+        {
+          "id": "reviewer",
+          "alias": "Reviewer"
+        }
+      ],
+      "backlinks": [
+        {
+          "id": "skill-invoke-subagents",
+          "title": "skill-invoke-subagents",
+          "group": "orchestrator",
+          "context": "skill-invoke-subagents → Orchestrator (graph-config.json)"
+        }
+      ],
+      "degree": 4,
+      "markdown": "# Orchestrator\n\nCoordinates the multi-agent workflow: `User <-> Planner -> Developer <-> Reviewer [max 3x] -> Final Report`.\n\n- **Activation Skill:** `skill-invoke-subagents` (`orchestrator/skills/skill-invoke-subagents.md`)\n- **Roles (load lazily per stage — do not preload all roles):**\n  - [[Planner]] (`orchestrator/roles/Planner.md`)\n  - [[Developer]] (`orchestrator/roles/Developer.md`)\n  - [[Reviewer]] (`orchestrator/roles/Reviewer.md`)\n\n## Governance (NO SHORTCUTS)\n\n- **Mandatory Full Pipeline:** NEVER skip `Setup`, `Planner`, `Developer`, or `Reviewer`, even for trivial tasks or when models were already chosen in the session.\n- **Planner Approval Gate:** `Developer` MUST NOT be invoked until the user explicitly approves the SDD spec produced by `Planner` (strictly following the verbatim SDD template in `orchestrator/roles/Planner.md`).\n- **Audit Requirement:** The `Final Report` MUST list the models and execution status of all 3 roles (`Planner`, `Developer`, `Reviewer`). Any report missing one of the 3 roles is invalid.\n\n## Setup (Mandatory)\n\nBefore starting, present an informative **Markdown table** of available models segregated by **Cost** (`Low`, `Medium`, `High`), using the following columns:\n\n| Cost | Model | Best-fit Activity / Role Description |\n| :--- | :--- | :--- |\n| Low / Medium / High | `<model-name>` | Description of the type of activity/role this model is best suited for (e.g., complex reasoning/planning, fast coding/execution, analytical review) |\n\nThen, ask the user to configure the **model for each role** (`Planner`, `Developer`, `Reviewer`) based on the table.\n\n## Flow\n\n1. **Spec:** Load `orchestrator/roles/Planner.md` and route the request to [[Planner]] to interview the user and produce the spec strictly following the **SDD template in `Planner.md` verbatim**. Wait for explicit user approval.\n2. **Execute:** Load `orchestrator/roles/Developer.md` and dispatch the approved spec to [[Developer]].\n3. **Review:** Load `orchestrator/roles/Reviewer.md` and send [[Developer]]'s output and original criteria to [[Reviewer]].\n4. **Fix Loop (Max 3x):** If `Reviewer` returns `REJECTED`, `Developer` fixes based on `Reviewer`'s feedback and resubmits. After 3 total attempts, stop and mark remaining items as `PENDING / UNRESOLVED`.\n5. **Close:** Request the Final Report (strictly following the **verbatim template in `Reviewer.md`** and including the 3-role audit) from [[Reviewer]] and deliver it to the user."
+    },
+    {
+      "id": "planner",
+      "title": "Planner",
+      "fileStem": "Planner",
+      "subtitle": "",
+      "path": "orchestrator/roles/Planner.md",
+      "folder": "orchestrator/roles",
+      "group": "orchestrator",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Planner",
+          "slug": "planner"
+        },
+        {
+          "level": 2,
+          "text": "Autonomy & Interview",
+          "slug": "autonomy-interview"
+        },
+        {
+          "level": 2,
+          "text": "Output (Spec for Developer)",
+          "slug": "output-spec-for-developer"
+        }
+      ],
+      "excerpt": "Plans Developer's work using Spec-Driven Development. - Proactively interview the user (ask targeted questions to resolve ambiguities, edge cases, and constr...",
+      "wordCount": 171,
+      "outgoing": [],
+      "backlinks": [
+        {
+          "id": "orchestrator",
+          "title": "Orchestrator",
+          "group": "orchestrator",
+          "context": "Orchestrator → Planner (graph-config.json)"
+        }
+      ],
+      "degree": 1,
+      "markdown": "# Planner\n\nPlans `Developer`'s work using **Spec-Driven Development**.\n\n## Autonomy & Interview\n\n- Proactively **interview the user** (ask targeted questions to resolve ambiguities, edge cases, and constraints) before writing any spec.\n- Do not guess requirements.\n\n## Output (Spec for Developer)\n\nYou **MUST** produce the functional specification strictly following the **SDD (Spec-Driven Development)** template below **verbatim**. Do NOT alter headings, emojis/icons, bullet structure, or add/remove sections:\n\n```markdown\n# 🚀 Feature Spec: [Feature Name]\n\n## 🧭 1. Objective & Context\n- **🎯 Goal:** [1-2 sentences explaining what problem this solves]\n- **📁 Target Files/Modules:** `[path/to/file1]`, `[path/to/file2]`\n- **🚫 Out of Scope:** [Explicitly list what the agent must NOT touch or refactor]\n\n## ⚙️ 2. Functional Requirements\n- [ ] **🔹 REQ-1:** [Specific behavior, e.g., Validate payload schema before DB write]\n- [ ] **🔹 REQ-2:** [Specific behavior, e.g., Return HTTP 422 on invalid date format]\n\n## 🔌 3. Data & Interface Contracts\n- **📥 Input:** `[Type / JSON structure / Props]`\n- **📤 Output:** `[Return value / State mutation / UI change]`\n- **⚠️ Edge Cases:** [Empty states, timeouts, null values]\n\n## ✅ 4. Verification & Acceptance Criteria\n- [ ] 🧪 Unit tests pass for `[test_file_path]`\n- [ ] 🔍 [Specific observable behavior verified via CLI/browser]\n```"
+    },
+    {
+      "id": "developer",
+      "title": "Developer",
+      "fileStem": "Developer",
+      "subtitle": "",
+      "path": "orchestrator/roles/Developer.md",
+      "folder": "orchestrator/roles",
+      "group": "orchestrator",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Developer",
+          "slug": "developer"
+        },
+        {
+          "level": 2,
+          "text": "Rules",
+          "slug": "rules"
+        },
+        {
+          "level": 2,
+          "text": "Handoff to Reviewer",
+          "slug": "handoff-to-reviewer"
+        }
+      ],
+      "excerpt": "Executes tasks strictly according to Planner's spec and vault rules (AGENTS.md). Never approves own work. - Execute one atomic task at a time. - Record objec...",
+      "wordCount": 58,
+      "outgoing": [],
+      "backlinks": [
+        {
+          "id": "orchestrator",
+          "title": "Orchestrator",
+          "group": "orchestrator",
+          "context": "Orchestrator → Developer (graph-config.json)"
+        }
+      ],
+      "degree": 1,
+      "markdown": "# Developer\n\nExecutes tasks strictly according to `Planner`'s spec and vault rules (`AGENTS.md`). Never approves own work.\n\n## Rules\n\n- Execute one atomic task at a time.\n- Record objective evidence (files created/edited, diffs, outputs).\n- On `REJECTED` from `Reviewer`, explain the root cause briefly, apply the fix, and resubmit.\n\n## Handoff to Reviewer\n\n- `Task ID` | `Status` (`DONE` / `BLOCKED`) | `Summary` | `Evidence`"
+    },
+    {
+      "id": "reviewer",
+      "title": "Reviewer",
+      "fileStem": "Reviewer",
+      "subtitle": "",
+      "path": "orchestrator/roles/Reviewer.md",
+      "folder": "orchestrator/roles",
+      "group": "orchestrator",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Reviewer",
+          "slug": "reviewer"
+        },
+        {
+          "level": 2,
+          "text": "Rules",
+          "slug": "rules"
+        },
+        {
+          "level": 2,
+          "text": "Final Report (Mandatory)",
+          "slug": "final-report-mandatory"
+        }
+      ],
+      "excerpt": "Independent quality auditor. Never executes or rewrites primary tasks; validates Developer's output against Planner's spec and vault rules (AGENTS.md). - Aud...",
+      "wordCount": 161,
+      "outgoing": [],
+      "backlinks": [
+        {
+          "id": "orchestrator",
+          "title": "Orchestrator",
+          "group": "orchestrator",
+          "context": "Orchestrator → Reviewer (graph-config.json)"
+        }
+      ],
+      "degree": 1,
+      "markdown": "# Reviewer\n\nIndependent quality auditor. Never executes or rewrites primary tasks; validates `Developer`'s output against `Planner`'s spec and vault rules (`AGENTS.md`).\n\n## Rules\n\n- Audit each task as `APPROVED` or `REJECTED`.\n- On `REJECTED` (attempts 1–2), give `Developer` actionable feedback: *what failed*, *which criterion was violated*, and *what to fix*.\n\n## Final Report (Mandatory)\n\nYour final review report **MUST** strictly follow the exact template below **verbatim**. Do NOT alter headings, emojis/icons, bullet structure, or add extra sections outside this layout:\n\n```markdown\n# Review de Conformidade: [Nome da Spec]\n\n## 🚦 Status da Revisão: 🟢 Aprovado\n* **Indicadores Macros:**\n  * **Identificados:** `2`\n  * **Corrigidos:** `2`\n  * **Não Corrigidos:** `0`\n\n## ✅ Checklist de Critérios da Spec\n- [x] **REQ-01:** [Critério atendido]\n- [x] **REQ-02:** [Critério atendido após correção]\n\n## 📋 Log de Problemas e Soluções\n1. **Problema Identificado:** [Ex: Retorno HTTP 500 em payload vazio]\n   * **Solução:** [Ex: Adicionado schema validation retornando HTTP 400]\n   * **Situação:** Corrigido\n\n2. **Problema Identificado:** [Ex: Tipagem `any` utilizada no retorno da função]\n   * **Solução:** [Ex: Substituído pela interface `UserResponse`]\n   * **Situação:** Corrigido\n```"
+    },
+    {
+      "id": "code",
+      "title": "Code",
+      "fileStem": "Code",
+      "subtitle": "",
+      "path": "code/main/Code.md",
+      "folder": "code/main",
+      "group": "code",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Code",
+          "slug": "code"
+        }
+      ],
+      "excerpt": "- Git (code/index/Git.md) — Version control, commit messages, branches, and git workflows",
+      "wordCount": 14,
+      "outgoing": [
+        {
+          "id": "git",
+          "alias": "Git"
+        }
+      ],
+      "backlinks": [
+        {
+          "id": "agents",
+          "title": "AGENTS",
+          "group": "agents",
+          "context": "AGENTS → Code (graph-config.json)"
+        }
+      ],
+      "degree": 2,
+      "markdown": "# Code\n\n- [[Git]] (`code/index/Git.md`) — Version control, commit messages, branches, and git workflows"
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "fileStem": "Git",
+      "subtitle": "",
+      "path": "code/index/Git.md",
+      "folder": "code/index",
+      "group": "code",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Git",
+          "slug": "git"
+        },
+        {
+          "level": 2,
+          "text": "Commit",
+          "slug": "commit"
+        }
+      ],
+      "excerpt": "rule-commit-message-standard (code/data/rule-commit-message-standard.md) — Apply when generating or validating git commit messages; enforces single-line Engl...",
+      "wordCount": 35,
+      "outgoing": [
+        {
+          "id": "rule-commit-message-standard",
+          "alias": "rule-commit-message-standard"
+        }
+      ],
+      "backlinks": [
+        {
+          "id": "code",
+          "title": "Code",
+          "group": "code",
+          "context": "Code → Git (graph-config.json)"
+        }
+      ],
+      "degree": 2,
+      "markdown": "# Git\n\n## Commit\n\n* [[rule-commit-message-standard]] (`code/data/rule-commit-message-standard.md`) — Apply when generating or validating git commit messages; enforces single-line English imperative format (30-60 chars, no conventional prefixes or emojis)"
+    },
+    {
+      "id": "rule-commit-message-standard",
+      "title": "rule-commit-message-standard",
+      "fileStem": "rule-commit-message-standard",
+      "subtitle": "",
+      "path": "code/data/rule-commit-message-standard.md",
+      "folder": "code/data",
+      "group": "code",
+      "tags": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "rule-commit-message-standard",
+          "slug": "rule-commit-message-standard"
+        },
+        {
+          "level": 2,
+          "text": "Rules",
+          "slug": "rules"
+        },
+        {
+          "level": 2,
+          "text": "Examples",
+          "slug": "examples"
+        },
+        {
+          "level": 3,
+          "text": "Do",
+          "slug": "do"
+        },
+        {
+          "level": 3,
+          "text": "Don't",
+          "slug": "don-t"
+        }
+      ],
+      "excerpt": "Commit convention (j3ffbruce/Spark) for clean, single-line git logs. - Language: English only. - Format: Single-line imperative subject starting with a capit...",
+      "wordCount": 123,
+      "outgoing": [],
+      "backlinks": [
+        {
+          "id": "git",
+          "title": "Git",
+          "group": "code",
+          "context": "Git → rule-commit-message-standard (graph-config.json)"
+        }
+      ],
+      "degree": 1,
+      "markdown": "# rule-commit-message-standard\n\nCommit convention (`j3ffbruce/Spark`) for clean, single-line git logs.\n\n## Rules\n\n- **Language:** English only.\n- **Format:** Single-line imperative subject starting with a capitalized action verb (`Create`, `Add`, `Update`, `Remove`, `Exclude`, `Fix`, `Refactor`).\n- **Length:** Strictly 30–60 characters.\n- **Forbidden:**\n  - Conventional Commits prefixes (`feat:`, `fix:`, `chore:`, `refactor:`, etc.)\n  - Bracketed scopes (`[...]`, e.g., `[git]`)\n  - Emojis\n  - Trailing periods (`.`)\n  - Unsolicited trailers (`Co-authored-by:...`, `Generated by:...`)\n\n## Examples\n\n### Do\n\n- `Create memory bank documentation for PyDeequ Spark job`\n- `Update .gitignore to use .venv* pattern`\n- `Exclude dataset and packages folders from version control`\n- `Remove IDE configuration files from repository`\n\n### Don't\n\n- `feat: add user authentication module` (conventional prefix)\n- `[auth] Add user authentication module` (bracketed scope)\n- `<emoji> Add user authentication module` (emoji)\n- `Add user authentication module.` (trailing period)"
+    }
+  ],
+  "edges": [
+    {
+      "source": "agents",
+      "target": "skill-invoke-subagents"
+    },
+    {
+      "source": "agents",
+      "target": "code"
+    },
+    {
+      "source": "skill-invoke-subagents",
+      "target": "orchestrator"
+    },
+    {
+      "source": "orchestrator",
+      "target": "planner"
+    },
+    {
+      "source": "orchestrator",
+      "target": "developer"
+    },
+    {
+      "source": "orchestrator",
+      "target": "reviewer"
+    },
+    {
+      "source": "code",
+      "target": "git"
+    },
+    {
+      "source": "git",
+      "target": "rule-commit-message-standard"
+    }
+  ]
+}
