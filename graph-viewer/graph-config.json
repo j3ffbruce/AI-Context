@@ -1,0 +1,104 @@
+{
+  "vault": {
+    "name": "AI Context",
+    "repo": "j3ffbruce/AI-Context",
+    "rootNode": "agents",
+    "strictTree": true
+  },
+  "groups": {
+    "agents": {
+      "label": "Router (Agents)",
+      "color": "#f59e0b",
+      "order": 0
+    },
+    "orchestrator": {
+      "label": "Orchestrator & Roles",
+      "color": "#e2e8f0",
+      "order": 1
+    },
+    "code": {
+      "label": "Code Standards",
+      "color": "#f87171",
+      "order": 2
+    }
+  },
+  "nodes": {
+    "agents": {
+      "title": "AGENTS",
+      "file": "AGENTS.md",
+      "group": "agents",
+      "children": [
+        "skill-invoke-subagents",
+        "code"
+      ]
+    },
+    "skill-invoke-subagents": {
+      "title": "skill-invoke-subagents",
+      "file": "orchestrator/skills/skill-invoke-subagents.md",
+      "group": "orchestrator",
+      "children": [
+        "orchestrator"
+      ]
+    },
+    "orchestrator": {
+      "title": "Orchestrator",
+      "file": "orchestrator/Orchestrator.md",
+      "group": "orchestrator",
+      "children": [
+        "planner",
+        "developer",
+        "reviewer"
+      ]
+    },
+    "planner": {
+      "title": "Planner",
+      "file": "orchestrator/roles/Planner.md",
+      "group": "orchestrator",
+      "children": []
+    },
+    "developer": {
+      "title": "Developer",
+      "file": "orchestrator/roles/Developer.md",
+      "group": "orchestrator",
+      "children": []
+    },
+    "reviewer": {
+      "title": "Reviewer",
+      "file": "orchestrator/roles/Reviewer.md",
+      "group": "orchestrator",
+      "children": []
+    },
+    "code": {
+      "title": "Code",
+      "file": "code/main/Code.md",
+      "group": "code",
+      "children": [
+        "git"
+      ]
+    },
+    "git": {
+      "title": "Git",
+      "file": "code/index/Git.md",
+      "group": "code",
+      "children": [
+        "rule-commit-message-standard"
+      ]
+    },
+    "rule-commit-message-standard": {
+      "title": "rule-commit-message-standard",
+      "file": "code/data/rule-commit-message-standard.md",
+      "group": "code",
+      "children": []
+    }
+  },
+  "physics": {
+    "centerStrength": 0.36,
+    "repelStrength": 15.0,
+    "linkStrength": 0.78,
+    "linkDistance": 162,
+    "nodeSize": 1.1,
+    "lineThickness": 1.25,
+    "textFadeThreshold": 0.55,
+    "showArrows": true
+  }
+}

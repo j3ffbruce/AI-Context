@@ -1,0 +1,1418 @@
+/* ==========================================================================
+   AI Context — Obsidian Interactive Components & Markdown Renderer Styles
+   ========================================================================== */
+
+/* File Explorer Tree */
+.tree-folder-row,
+.tree-file-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.tree-folder-row:hover,
+.tree-file-row:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.tree-file-row.active {
+  background: var(--bg-active);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.tree-file-row.highlighted {
+  color: var(--accent);
+}
+
+.tree-chevron {
+  width: 14px;
+  height: 14px;
+  color: var(--text-faint);
+  transition: transform var(--t-fast);
+  flex-shrink: 0;
+}
+
+.tree-folder.open > .tree-folder-row .tree-chevron {
+  transform: rotate(90deg);
+}
+
+.tree-children {
+  padding-left: 14px;
+  border-left: 1px solid var(--border-subtle);
+  margin-left: 13px;
+  display: none;
+}
+
+.tree-folder.open > .tree-children {
+  display: block;
+}
+
+.group-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.tree-count {
+  font-size: 11px;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+}
+
+/* Sidebar Search Pane */
+.sidebar-search-box {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.sidebar-search-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 28px 0 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.sidebar-search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-ring);
+}
+
+.sidebar-search-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-results-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-result-card {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+
+.search-result-card:hover {
+  border-color: var(--accent-ring);
+  background: var(--bg-elevated);
+}
+
+.search-result-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.search-result-path {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-bottom: 4px;
+}
+
+.search-result-snippet {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.search-result-snippet mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* Tags & Groups Pane */
+.pane-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 10px 4px 6px;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px;
+}
+
+.tag-pill {
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--t-fast);
+}
+
+.tag-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tag-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Graph Canvas & Floating HUD Controls
+   ========================================================================== */
+
+#graph-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#graph-canvas.dragging {
+  cursor: grabbing;
+}
+
+#graph-canvas.hovering-node {
+  cursor: pointer;
+}
+
+/* Floating Graph Search & Topic Lighting Bar */
+.graph-search-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(400px, calc(100% - 80px));
+}
+
+.graph-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 5px 8px 5px 11px;
+  box-shadow: var(--shadow-md);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.graph-search-bar:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md), 0 0 0 2px var(--accent-ring);
+}
+
+.graph-search-bar svg {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.graph-search-bar input {
+  width: 220px;
+  max-width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.graph-search-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-clear-btn {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-clear-btn.visible {
+  display: inline-flex;
+}
+
+.search-clear-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.graph-search-status {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 5px 9px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.graph-search-status.visible {
+  display: inline-flex;
+}
+
+.hud-mini-btn {
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-radius: var(--radius-xs);
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.hud-mini-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hud-mini-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Interactive Group Legend Chips (Bottom Left of Graph) */
+.graph-legend {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 140px);
+  transition: opacity var(--t-fast), transform var(--t-fast);
+}
+
+.graph-pane.has-focus .graph-legend {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: var(--bg-overlay);
+  backdrop-filter: blur(10px);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  box-shadow: var(--shadow-sm);
+}
+
+.legend-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.legend-chip.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.legend-chip.dimmed {
+  opacity: 0.45;
+}
+
+/* Graph Top-Right Controls + Collapsible Obsidian Graph Settings Drawer */
+.graph-controls-top {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.graph-action-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.graph-fab {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-overlay);
+  backdrop-filter: blur(10px);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--t-fast);
+}
+
+.graph-fab:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.graph-fab.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.graph-fab svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Obsidian Graph Settings Drawer */
+.graph-settings-panel {
+  width: 276px;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 10px 12px 14px;
+  display: none;
+}
+
+.graph-settings-panel.open {
+  display: block;
+}
+
+.settings-group {
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 8px 0 10px;
+}
+
+.settings-group:last-child {
+  border-bottom: none;
+  padding-bottom: 2px;
+}
+
+.settings-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.setting-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.setting-toggle-row input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.setting-slider-row {
+  margin: 7px 0;
+}
+
+.setting-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.setting-slider-label span:last-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.setting-slider-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  height: 4px;
+}
+
+/* Zoom Toolbar (Bottom Right) */
+.graph-zoom-controls {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-overlay);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  box-shadow: var(--shadow-sm);
+}
+
+.zoom-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+
+.zoom-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Focus Mode Floating Banner (Main Topic + Correlations) */
+.focus-banner {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 13;
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: calc(100% - 132px);
+  background: var(--bg-overlay);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--accent-ring);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--t-med), transform var(--t-med) var(--ease-out);
+}
+
+.focus-banner.visible {
+  display: inline-flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.focus-topic-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.focus-topic-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.focus-topic-stats {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.focus-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.focus-actions button {
+  white-space: nowrap;
+}
+
+.btn-primary-sm {
+  height: 26px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: #0b111a;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background var(--t-fast);
+}
+
+.btn-primary-sm:hover {
+  background: var(--accent-strong);
+  color: #ffffff;
+}
+
+/* Floating Node Hover Tooltip */
+.graph-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 25;
+  max-width: 270px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 110ms ease, transform 110ms ease;
+}
+
+.graph-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tooltip-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tooltip-path {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  margin: 2px 0 6px;
+}
+
+.tooltip-excerpt {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+
+.tooltip-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Note Reader & Obsidian Markdown Styling
+   ========================================================================== */
+
+.note-header-bar {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  background: var(--bg-surface);
+}
+
+.note-meta-path {
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.note-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 26px 32px 60px;
+}
+
+.note-content-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.note-properties {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-subtle);
+}
+
+.prop-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+/* Markdown Typography */
+.markdown-body h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin: 0 0 14px;
+  color: var(--text-primary);
+}
+
+.markdown-body h2 {
+  font-size: 1.28rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin: 26px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.markdown-body h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 20px 0 8px;
+  color: var(--text-primary);
+}
+
+.markdown-body p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+.markdown-body strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+  color: var(--text-secondary);
+}
+
+.markdown-body li {
+  margin-bottom: 5px;
+  line-height: 1.6;
+}
+
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 20px 0;
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--accent);
+}
+
+.markdown-body pre {
+  position: relative;
+  background: var(--bg-code);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border-radius: var(--radius-xs);
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.code-copy-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+/* Wikilinks */
+.wikilink {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--accent-ring);
+  padding: 0 1px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.wikilink:hover {
+  background: var(--accent-soft);
+  border-bottom-style: solid;
+  border-radius: 3px;
+}
+
+/* Obsidian Callouts */
+.callout {
+  margin: 14px 0 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--callout-info-border);
+  background: var(--callout-info-bg);
+}
+
+.callout.callout-tip {
+  border-left-color: var(--callout-tip-border);
+  background: var(--callout-tip-bg);
+}
+
+.callout.callout-warning {
+  border-left-color: var(--callout-warning-border);
+  background: var(--callout-warning-bg);
+}
+
+.callout.callout-note {
+  border-left-color: var(--callout-note-border);
+  background: var(--callout-note-bg);
+}
+
+.callout-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.callout-body {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.callout-body p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body blockquote {
+  margin: 12px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--border-strong);
+  background: var(--bg-sidebar);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 13px;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--border-default);
+  padding: 8px 11px;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.markdown-body th {
+  background: var(--bg-sidebar);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.task-item {
+  list-style: none;
+  margin-left: -18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.task-box {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  margin-top: 3px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.task-box.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b111a;
+}
+
+/* ==========================================================================
+   Right Inspector Cards (Local Graph, Backlinks, Outgoing, Outline)
+   ========================================================================== */
+
+.inspector-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.inspector-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+#local-graph-canvas {
+  width: 100%;
+  height: 184px;
+  display: block;
+  border-radius: var(--radius-xs);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inspector-link-item {
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+.inspector-link-item:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-subtle);
+}
+
+.inspector-link-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.inspector-link-ctx {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.outline-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 4px 6px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.outline-item:hover {
+  background: var(--bg-hover);
+  color: var(--accent);
+}
+
+.empty-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Quick Switcher Modal (Ctrl+K)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 15, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.switcher-modal {
+  width: min(560px, calc(100vw - 28px));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.switcher-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.switcher-input-wrap input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14.5px;
+  color: var(--text-primary);
+}
+
+.switcher-kbd {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  color: var(--text-muted);
+}
+
+.switcher-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.switcher-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.switcher-item:hover,
+.switcher-item.selected {
+  background: var(--bg-active);
+}
+
+.switcher-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.switcher-item-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.switcher-item-path {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* Scrollable Markdown Tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0 18px;
+}
+
+.table-scroll table {
+  margin: 0;
+  min-width: 440px;
+}
+
+/* Inline Mobile Connections Section at Bottom of Note (hidden on desktop) */
+.mobile-note-connections {
+  display: none;
+}
+
+/* ==========================================================================
+   Simplified Mobile Graph HUD & Touch-Friendly Controls (<= 860px)
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .graph-tooltip {
+    display: none !important;
+  }
+
+  .graph-search-hud {
+    top: 10px;
+    left: 10px;
+    right: 54px;
+    max-width: none;
+  }
+
+  .graph-search-bar {
+    padding: 6px 8px 6px 12px;
+    border-radius: var(--radius-pill);
+  }
+
+  .graph-search-bar input {
+    width: 100%;
+    font-size: 15px;
+  }
+
+  .graph-controls-top {
+    top: 10px;
+    right: 10px;
+  }
+
+  #btn-graph-timelapse {
+    display: none;
+  }
+
+  .graph-fab {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+  }
+
+  .graph-settings-panel {
+    width: min(88vw, 310px);
+    max-height: calc(100dvh - 180px);
+  }
+
+  /* Single horizontal swipeable legend strip — never wraps into stacked rows */
+  .graph-legend {
+    bottom: 12px;
+    left: 10px;
+    right: 56px;
+    max-width: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .graph-legend::-webkit-scrollbar {
+    display: none;
+  }
+
+  .legend-chip {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+
+  /* Simplify zoom toolbar on touch devices to a single Fit button (pinch handles zoom) */
+  .zoom-step-btn {
+    display: none;
+  }
+
+  .graph-zoom-controls {
+    bottom: 12px;
+    right: 10px;
+    border-radius: 50%;
+    padding: 3px;
+    transition: opacity var(--t-fast);
+  }
+
+  .graph-pane.has-focus .graph-zoom-controls {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .zoom-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+
+  /* Mobile Focus Card docked cleanly at bottom of canvas */
+  .focus-banner {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 13px;
+    border-radius: var(--radius-lg);
+  }
+
+  .focus-topic-text {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .focus-topic-title {
+    font-size: 14.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .focus-actions {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr auto;
+    gap: 7px;
+  }
+
+  #focus-depth-btn {
+    display: none;
+  }
+
+  .focus-actions .btn-primary-sm,
+  .focus-actions .hud-mini-btn {
+    height: 36px;
+    justify-content: center;
+    font-size: 12.5px;
+    border-radius: var(--radius-sm);
+    padding: 0 10px;
+  }
+
+  /* Bigger touch targets in Explorer & Tags */
+  .tree-folder-row,
+  .tree-file-row {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+
+  .tag-pill {
+    padding: 5px 11px;
+    font-size: 12.5px;
+  }
+
+  /* Clean mobile Note Reader */
+  .note-header-bar {
+    padding: 10px 14px;
+  }
+
+  .note-scroll {
+    padding: 16px 16px 36px;
+  }
+
+  .markdown-body h1 {
+    font-size: 1.5rem;
+  }
+
+  .markdown-body p,
+  .markdown-body li {
+    font-size: 15px;
+  }
+
+  /* Inline Connections at the bottom of Mobile Note View */
+  .mobile-note-connections {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-default);
+  }
+
+  .mobile-conn-section-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .mobile-conn-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .mobile-conn-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background: var(--bg-sidebar);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .mobile-conn-chip:active {
+    background: var(--bg-active);
+    border-color: var(--accent);
+  }
+
+  .modal-backdrop {
+    padding-top: 7vh;
+  }
+}

@@ -1,0 +1,172 @@
+/* ==========================================================================
+   AI Context — Obsidian Web UI Design Tokens
+   Authentic Obsidian charcoal surface hierarchy with high-contrast sky/amber/emerald accents
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Core Dark Obsidian Surfaces */
+  --bg-app: #11141a;
+  --bg-ribbon: #0d1015;
+  --bg-sidebar: #161a22;
+  --bg-surface: #1b2029;
+  --bg-elevated: #222834;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(56, 189, 248, 0.13);
+  --bg-canvas: #12151c;
+  --bg-canvas-radial: radial-gradient(circle at 50% 45%, #181d27 0%, #11141a 72%);
+  --bg-overlay: rgba(15, 19, 26, 0.88);
+  --bg-code: #0e1117;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.19);
+
+  /* Text Hierarchy */
+  --text-primary: #e6ebf2;
+  --text-secondary: #a1acbd;
+  --text-muted: #6f7b8f;
+  --text-faint: #4b5566;
+
+  /* Brand & Semantic Accents */
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --accent-ring: rgba(56, 189, 248, 0.35);
+
+  --color-agents: #f59e0b;
+  --color-orchestrator: #e2e8f0;
+  --color-code: #f87171;
+  --color-prompts: #34d399;
+  --color-tag: #fbbf24;
+
+  /* Graph Canvas Palette */
+  --graph-edge: rgba(148, 163, 184, 0.28);
+  --graph-edge-active: rgba(56, 189, 248, 0.88);
+  --graph-edge-outgoing: rgba(56, 189, 248, 0.92);
+  --graph-edge-incoming: rgba(245, 158, 11, 0.9);
+  --graph-label: #d8e1ec;
+  --graph-label-muted: rgba(180, 192, 210, 0.55);
+  --graph-node-stroke: #11141a;
+
+  /* Callouts */
+  --callout-info-bg: rgba(56, 189, 248, 0.1);
+  --callout-info-border: #38bdf8;
+  --callout-tip-bg: rgba(52, 211, 153, 0.1);
+  --callout-tip-border: #34d399;
+  --callout-warning-bg: rgba(245, 158, 11, 0.11);
+  --callout-warning-border: #f59e0b;
+  --callout-note-bg: rgba(148, 163, 184, 0.1);
+  --callout-note-border: #94a3b8;
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 52px rgba(0, 0, 0, 0.6);
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Layout Dimensions */
+  --ribbon-width: 46px;
+  --sidebar-width: 272px;
+  --inspector-width: 296px;
+  --topbar-height: 42px;
+  --statusbar-height: 26px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 140ms;
+  --t-med: 220ms;
+}
+
+/* Light Theme (Authentic Obsidian Light) */
+[data-theme="light"] {
+  --bg-app: #f4f6f9;
+  --bg-ribbon: #e8ecf2;
+  --bg-sidebar: #eff2f6;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-hover: rgba(15, 23, 42, 0.055);
+  --bg-active: rgba(2, 132, 199, 0.12);
+  --bg-canvas: #f5f7fb;
+  --bg-canvas-radial: radial-gradient(circle at 50% 45%, #ffffff 0%, #edf1f7 76%);
+  --bg-overlay: rgba(255, 255, 255, 0.92);
+  --bg-code: #f1f5f9;
+
+  --border-subtle: rgba(15, 23, 42, 0.07);
+  --border-default: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.22);
+
+  --text-primary: #141923;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-ring: rgba(2, 132, 199, 0.28);
+
+  --color-orchestrator: #475569;
+
+  --graph-edge: rgba(100, 116, 139, 0.3);
+  --graph-edge-active: rgba(2, 132, 199, 0.85);
+  --graph-edge-outgoing: rgba(2, 132, 199, 0.9);
+  --graph-edge-incoming: rgba(217, 119, 6, 0.9);
+  --graph-label: #1e293b;
+  --graph-label-muted: rgba(71, 85, 105, 0.65);
+  --graph-node-stroke: #ffffff;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 20px 52px rgba(15, 23, 42, 0.18);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Custom sleek Obsidian scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+}
