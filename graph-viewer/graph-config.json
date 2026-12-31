@@ -263,7 +263,8 @@
       "group": "learning",
       "children": [
         "roadmap-inteligencia-artificial",
-        "python-aplicando-pep8"
+        "python-aplicando-pep8",
+        "roadmap-dbt"
       ]
     },
     "roadmap-inteligencia-artificial": {
@@ -275,6 +276,12 @@
     "python-aplicando-pep8": {
       "title": "Python - aplicando boas práticas com PEP 8",
       "file": "learning/data/Python - aplicando boas práticas com PEP 8.md",
+      "group": "learning",
+      "children": []
+    },
+    "roadmap-dbt": {
+      "title": "Roadmap - DBT",
+      "file": "learning/data/Roadmap - DBT.md",
       "group": "learning",
       "children": []
     }
