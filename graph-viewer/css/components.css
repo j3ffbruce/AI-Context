@@ -1197,6 +1197,23 @@
   min-width: 440px;
 }
 
+.md-embed {
+  margin: 16px 0 20px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-sidebar);
+  border: 1px solid var(--border-default);
+  text-align: center;
+}
+
+.md-embed img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  display: block;
+  margin: 0 auto;
+}
+
 /* Inline Mobile Connections Section at Bottom of Note (hidden on desktop) */
 .mobile-note-connections {
   display: none;

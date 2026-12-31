@@ -44,6 +44,14 @@ export function renderMarkdown(markdown, resolveWikilink) {
 
     out = escapeHtml(out);
 
+    // Embedded images ![[image.webp]] or ![[image.png|Alt]]
+    out = out.replace(/!\[\[([^\[\]]+\.(?:webp|png|jpe?g|gif|svg)(?:\|[^\[\]]+)?)\]\]/gi, (_, inner) => {
+      const parts = inner.split('|');
+      const filename = parts[0].trim().split('/').pop();
+      const alt = (parts[1] || filename).trim();
+      return `<figure class="md-embed"><img src="./assets/media/${encodeURIComponent(filename)}" alt="${escapeHtml(alt)}" loading="lazy"></figure>`;
+    });
+
     // Wikilinks [[Target]] or [[Target|Alias]]
     out = out.replace(/\[\[([^\[\]]+)\]\]/g, (_, inner) => {
       const parts = inner.split('|');

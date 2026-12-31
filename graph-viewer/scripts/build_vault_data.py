@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -120,7 +121,7 @@ def build_tree(nodes: list[dict[str, Any]], root_id: str) -> list[dict[str, Any]
 
     def serialize(node: dict[str, Any], prefix: str = "") -> list[dict[str, Any]]:
         items: list[dict[str, Any]] = []
-        folder_order = {"orchestrator": 0, "code": 1}
+        folder_order = {"orchestrator": 0, "code": 1, "learning": 2}
         sorted_folders = sorted(
             node["children"].items(),
             key=lambda kv: (folder_order.get(kv[0], 99), kv[0].lower()),
@@ -140,6 +141,22 @@ def build_tree(nodes: list[dict[str, Any]], root_id: str) -> list[dict[str, Any]
         return items
 
     return serialize(root)
+
+
+def sync_vault_media_assets() -> int:
+    """Copy supported image assets from vault folders into graph-viewer/assets/media/."""
+    exts = {".webp", ".png", ".jpg", ".jpeg", ".gif", ".svg"}
+    dst_dir = VIEWER_DIR / "assets" / "media"
+    count = 0
+    for dirpath, dirnames, filenames in os.walk(REPO_ROOT):
+        dirnames[:] = sorted(d for d in dirnames if d not in EXCLUDED_DIRS and not d.startswith("."))
+        for fname in sorted(filenames):
+            p = Path(dirpath) / fname
+            if p.suffix.lower() in exts:
+                dst_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(p, dst_dir / fname)
+                count += 1
+    return count
 
 
 def validate_data_filename(rel_path: str) -> str | None:
@@ -358,6 +375,7 @@ def main() -> int:
         "edges": list(edges_map.values()),
     }
 
+    sync_vault_media_assets()
     out_dir = VIEWER_DIR / "data"
     out_dir.mkdir(parents=True, exist_ok=True)
     json_path = out_dir / "vault.json"
