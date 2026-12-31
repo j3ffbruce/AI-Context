@@ -109,33 +109,69 @@ export class ObsidianGraphEngine {
     const nodes = [];
     const edges = [];
 
-    // Arrange initial positions in 2 balanced sectors around center router
-    const groupAngles = {
-      agents: 0,
-      orchestrator: -Math.PI * 0.72,
-      code: Math.PI * 0.22,
-    };
-    const groupCounts = {};
+    // Compute radial tree initial positions so branches never cross each other
+    const childMap = new Map();
+    for (const e of this.baseEdges) {
+      if (!childMap.has(e.source)) childMap.set(e.source, []);
+      childMap.get(e.source).push(e.target);
+    }
 
+    const subtreeWeight = new Map();
+    const calcWeight = (id, visiting = new Set()) => {
+      if (subtreeWeight.has(id)) return subtreeWeight.get(id);
+      if (visiting.has(id)) return 1;
+      visiting.add(id);
+      const kids = childMap.get(id) || [];
+      let w = kids.length ? 0 : 1;
+      for (const k of kids) w += calcWeight(k, visiting);
+      w = Math.max(1, w);
+      subtreeWeight.set(id, w);
+      return w;
+    };
+    calcWeight(this.rootId);
+
+    const radialPos = new Map();
+    const placeTree = (id, depth, startAngle, endAngle, sibIdx = 0, sibCount = 1, visited = new Set()) => {
+      if (visited.has(id)) return;
+      visited.add(id);
+      const midAngle = (startAngle + endAngle) / 2;
+      const kids = childMap.get(id) || [];
+      const stagger = depth >= 2 && kids.length === 0 && sibCount >= 4 ? (sibIdx % 2 === 0 ? -36 : 42) : 0;
+      const radius = depth === 0 ? 0 : depth * 155 + stagger;
+      radialPos.set(id, {
+        x: Math.cos(midAngle) * radius,
+        y: Math.sin(midAngle) * radius,
+      });
+      if (!kids.length) return;
+      const totalW = kids.reduce((acc, k) => acc + Math.max(1.3, calcWeight(k)), 0);
+      let cursor = startAngle;
+      kids.forEach((k, i) => {
+        const share = (Math.max(1.3, calcWeight(k)) / totalW) * (endAngle - startAngle);
+        placeTree(k, depth + 1, cursor, cursor + share, i, kids.length, visited);
+        cursor += share;
+      });
+    };
+    placeTree(this.rootId, 0, -Math.PI, Math.PI);
+
+    let fallbackIdx = 0;
     for (const raw of this.baseNodes) {
       if (!this.settings.showOrphans && raw.degree === 0) continue;
-      const idx = (groupCounts[raw.group] = (groupCounts[raw.group] || 0) + 1);
       const prev = prevPos.get(raw.id);
+      const isRoot = raw.id === this.rootId || raw.group === 'agents';
       let x = 0;
       let y = 0;
-      const isRoot = raw.id === this.rootId || raw.group === 'agents';
       if (prev) {
         x = prev.x;
         y = prev.y;
-      } else if (isRoot) {
-        x = 0;
-        y = 0;
+      } else if (radialPos.has(raw.id)) {
+        const pos = radialPos.get(raw.id);
+        x = pos.x;
+        y = pos.y;
       } else {
-        const baseA = groupAngles[raw.group] ?? 0;
-        const spread = (idx - 1) * 0.42 - 0.8;
-        const dist = 125 + (idx % 3) * 58;
-        x = Math.cos(baseA + spread * 0.55) * dist;
-        y = Math.sin(baseA + spread * 0.55) * dist;
+        fallbackIdx += 1;
+        const a = fallbackIdx * 0.9;
+        x = Math.cos(a) * 240;
+        y = Math.sin(a) * 240;
       }
 
       nodes.push({

@@ -7,7 +7,7 @@
   },
   "groups": {
     "agents": {
-      "label": "Router (Agents)",
+      "label": "Router (AGENTS)",
       "color": "#f59e0b",
       "order": 0
     },
@@ -20,6 +20,11 @@
       "label": "Code Standards",
       "color": "#f87171",
       "order": 2
+    },
+    "learning": {
+      "label": "Learning (Study Base)",
+      "color": "#38bdf8",
+      "order": 3
     }
   },
   "nodes": {
@@ -29,7 +34,8 @@
       "group": "agents",
       "children": [
         "skill-invoke-subagents",
-        "code"
+        "code",
+        "learning"
       ]
     },
     "skill-invoke-subagents": {
@@ -89,16 +95,198 @@
       "file": "code/data/rule-commit-message-standard.md",
       "group": "code",
       "children": []
+    },
+    "learning": {
+      "title": "Learning",
+      "file": "learning/main/Learning.md",
+      "group": "learning",
+      "children": [
+        "learning-rules",
+        "infraestrutura",
+        "inteligencia-artificial",
+        "linguagem-programacao",
+        "processamento-dados",
+        "trilhas-brainstorms"
+      ]
+    },
+    "learning-rules": {
+      "title": "Rules",
+      "file": "learning/main/Rules.md",
+      "group": "learning",
+      "children": []
+    },
+    "infraestrutura": {
+      "title": "Infraestrutura",
+      "file": "learning/index/Infraestrutura.md",
+      "group": "learning",
+      "children": [
+        "instancias-ec2-emr"
+      ]
+    },
+    "instancias-ec2-emr": {
+      "title": "Instâncias EC2 no EMR",
+      "file": "learning/data/Instâncias EC2 no EMR.md",
+      "group": "learning",
+      "children": []
+    },
+    "inteligencia-artificial": {
+      "title": "Inteligência Artificial",
+      "file": "learning/index/Inteligência Artificial.md",
+      "group": "learning",
+      "children": [
+        "ia-agentes-desenvolvimento",
+        "mecanica-llms",
+        "economia-tokens",
+        "otimizacao-contexto",
+        "janela-contexto-limites",
+        "tiers-precificacao-llms",
+        "abordagens-contexto-dados-ia"
+      ]
+    },
+    "ia-agentes-desenvolvimento": {
+      "title": "IA e Agentes no Desenvolvimento",
+      "file": "learning/data/IA e Agentes no Desenvolvimento.md",
+      "group": "learning",
+      "children": []
+    },
+    "mecanica-llms": {
+      "title": "Mecânica de LLMs",
+      "file": "learning/data/Mecânica de LLMs.md",
+      "group": "learning",
+      "children": []
+    },
+    "economia-tokens": {
+      "title": "Economia de Tokens",
+      "file": "learning/data/Economia de Tokens.md",
+      "group": "learning",
+      "children": []
+    },
+    "otimizacao-contexto": {
+      "title": "Otimização de Contexto",
+      "file": "learning/data/Otimização de Contexto.md",
+      "group": "learning",
+      "children": []
+    },
+    "janela-contexto-limites": {
+      "title": "Janela de Contexto e Limites Operacionais",
+      "file": "learning/data/Janela de Contexto e Limites Operacionais.md",
+      "group": "learning",
+      "children": []
+    },
+    "tiers-precificacao-llms": {
+      "title": "Tiers e Precificação de Modelos LLM",
+      "file": "learning/data/Tiers e Precificação de Modelos LLM.md",
+      "group": "learning",
+      "children": []
+    },
+    "abordagens-contexto-dados-ia": {
+      "title": "Abordagens de Contexto e Dados com IA",
+      "file": "learning/data/Abordagens de Contexto e Dados com IA.md",
+      "group": "learning",
+      "children": []
+    },
+    "linguagem-programacao": {
+      "title": "Linguagem de Programação",
+      "file": "learning/index/Linguagem de Programação.md",
+      "group": "learning",
+      "children": [
+        "python-engenharia-dados",
+        "python-boas-praticas-pep8"
+      ]
+    },
+    "python-engenharia-dados": {
+      "title": "Python para Engenharia de Dados",
+      "file": "learning/data/Python para Engenharia de Dados.md",
+      "group": "learning",
+      "children": []
+    },
+    "python-boas-praticas-pep8": {
+      "title": "Python - Boas Práticas com PEP 8",
+      "file": "learning/data/Python - Boas Práticas com PEP 8.md",
+      "group": "learning",
+      "children": []
+    },
+    "processamento-dados": {
+      "title": "Processamento de Dados",
+      "file": "learning/index/Processamento de Dados.md",
+      "group": "learning",
+      "children": [
+        "spark",
+        "data-quality"
+      ]
+    },
+    "spark": {
+      "title": "Spark",
+      "file": "learning/index/Spark.md",
+      "group": "learning",
+      "children": [
+        "particionamento-repartition",
+        "configuracao-executores"
+      ]
+    },
+    "particionamento-repartition": {
+      "title": "Particionamento e Repartition",
+      "file": "learning/data/Particionamento e Repartition.md",
+      "group": "learning",
+      "children": []
+    },
+    "configuracao-executores": {
+      "title": "Configuração de Executores",
+      "file": "learning/data/Configuração de Executores.md",
+      "group": "learning",
+      "children": []
+    },
+    "data-quality": {
+      "title": "Data Quality",
+      "file": "learning/index/Data Quality.md",
+      "group": "learning",
+      "children": [
+        "dimensoes-qualidade-dados",
+        "pydeequ"
+      ]
+    },
+    "dimensoes-qualidade-dados": {
+      "title": "Dimensões de Qualidade de Dados",
+      "file": "learning/data/Dimensões de Qualidade de Dados.md",
+      "group": "learning",
+      "children": []
+    },
+    "pydeequ": {
+      "title": "Pydeequ",
+      "file": "learning/data/Pydeequ.md",
+      "group": "learning",
+      "children": []
+    },
+    "trilhas-brainstorms": {
+      "title": "Trilhas e Brainstorms",
+      "file": "learning/index/Trilhas e Brainstorms.md",
+      "group": "learning",
+      "children": [
+        "roadmap-inteligencia-artificial",
+        "python-aplicando-pep8"
+      ]
+    },
+    "roadmap-inteligencia-artificial": {
+      "title": "Roadmap - Inteligência Artificial",
+      "file": "learning/data/Roadmap - Inteligência Artificial.md",
+      "group": "learning",
+      "children": []
+    },
+    "python-aplicando-pep8": {
+      "title": "Python - aplicando boas práticas com PEP 8",
+      "file": "learning/data/Python - aplicando boas práticas com PEP 8.md",
+      "group": "learning",
+      "children": []
     }
   },
   "physics": {
-    "centerStrength": 0.36,
-    "repelStrength": 15.0,
-    "linkStrength": 0.78,
-    "linkDistance": 162,
-    "nodeSize": 1.1,
+    "centerStrength": 0.26,
+    "repelStrength": 26.0,
+    "linkStrength": 0.84,
+    "linkDistance": 168,
+    "nodeSize": 1.05,
     "lineThickness": 1.25,
-    "textFadeThreshold": 0.55,
+    "textFadeThreshold": 0.45,
     "showArrows": true
   }
 }
